@@ -14,12 +14,15 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv python3-pip python3-yaml \
        zip xz-utils make \
     && rm -rf /var/lib/apt/lists/*
-# Node.js 24 with npm/npx/corepack, as the official node image lays it out (Ubuntu's nodejs is 18).
+# Node.js with npm/npx, as the official node image lays it out (Ubuntu's nodejs is 18).
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+# Node 25+ no longer ships corepack, and jobs run `corepack enable` for yarn/pnpm: install it from npm.
+# renovate: datasource=npm depName=corepack
+ARG COREPACK_VERSION=0.37.0
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
-    && ln -s ../lib/node_modules/corepack/dist/corepack.js /usr/local/bin/corepack \
+    && npm install -g --no-fund --no-audit "corepack@${COREPACK_VERSION}" \
     && corepack enable \
     && node --version && npm --version && python3 --version
 

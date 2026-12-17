@@ -5,7 +5,7 @@
 # Anything a job needs at a specific version still comes from actions/setup-* in that job.
 FROM docker.io/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS node
 
-FROM ghcr.io/actions/actions-runner:2.339.0@sha256:10b27a808cadac719f97ba54e0aad3f97de2809fae33a9d7c0e7173147952359
+FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 LABEL org.opencontainers.image.source=https://github.com/ddupan/arc-runner-image
 
 USER root

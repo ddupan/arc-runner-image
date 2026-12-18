@@ -3,7 +3,7 @@
 # toolchains homelab jobs need, so jobs do not download them over the flaky WAN on every run. Unused
 # images are reclaimed by kubelet's image GC, which a node-local tool cache would not be.
 # Anything a job needs at a specific version still comes from actions/setup-* in that job.
-FROM docker.io/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS node
+FROM docker.io/library/node:26-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS node
 
 FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 LABEL org.opencontainers.image.source=https://github.com/ddupan/arc-runner-image

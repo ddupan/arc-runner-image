@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: arc-runner-image
+  description: "Runner image for the homelab ARC scale set: actions-runner plus the toolchains homelab jobs use"
+spec:
+  type: library
+  owner: user:default/panxiao81
+  lifecycle: production
+  system: delivery
